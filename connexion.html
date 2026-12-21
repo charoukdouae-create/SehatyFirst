@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Connexion | SehatyFirst</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <h1>Connexion à SehatyFirst</h1>
+
+    <p>Bienvenue ! Connectez-vous à votre compte patient.</p>
+
+    {% if erreur %}
+        <p class="erreur">{{ erreur }}</p>
+    {% endif %}
+
+    <form action="/connexion" method="POST">
+
+        <label>Adresse email :</label>
+        <input type="email" name="email" required>
+
+        <label>Mot de passe :</label>
+        <input type="password" name="mot_de_passe" required>
+
+        <button type="submit">Se connecter</button>
+
+    </form>
+
+    <p>
+        Vous n'avez pas de compte ?
+        <a href="/inscription">Créer un compte</a>
+    </p>
+
+    <p><a href="/">Retour à l'accueil</a></p>
+
+</body>
+</html>
