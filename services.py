@@ -1,128 +1,69 @@
-
-# LISTE DES SPECIALITES MEDICALES
-
-
-specialites_valides = [
-    "Médecine générale",
-    "Cardiologie",
-    "Dermatologie",
-    "Pédiatrie",
-    "Gynécologie",
-    "psychiatrie",
-    "Orthopédie",
-    "Neurologie",
-    "Oncologie",
-    "Diabétologie, endocrinologie et syndrome des ovaires polykystiques",
-    "Oto-rhino-laryngologie (ORL)",
-    "Ophtalmologie",
-    "Néphrologie",
-    "Gastro-entérologie",
-    "Médecine interne",
-    "Dentisterie"
-]
-
-
-
-# LISTE DES QUARTIERS D'OUJDA
-
-
-quartiers_valides = [
-    "Centre-ville",
-    "Lazaret",
-    "Hay Al Qods",
-    "Sidi Yahya",
-    "Hay Al Massira",
-    "Hay Andalous",
-    "Hay Salam",
-    "Hay Al Wifaq",
-    "Hay Filahi",
-    "Village Toba",
-    "Village Si Lakhdar",
-    "Village Nagadi",
-    "Hay Lmarche",
-    "El Aounia",
-    "Village Jdid",
-    "Hay El Hassani",
-    "Vietnam",
-    "Souk Laghzale",
-    "Hay Mohamadi",
-    "Tennis",
-    "Lafaguigue",
-    "Mir Ali",
-    "Lamhala",
-    "Oued Nachef",
-    "Medicina",
-    "Castillo de Agua",
-    "Kodaan",
-    "Maqsem",
-    "Bouknadl",
-    "Nueva Medina",
-    "Chaouf",
-    "Boudir",
-    "Dhar Lamhalla",
-    "Mexico",
-    "Al Fath",
-    "Riad",
-    "Al Jaouhara",
-    "Ennsar",
-    "Hay Saâda",
-    "Rja f Allah",
-    "Al Irfane",
-    "Les Iris",
-    "Hay Errabie",
-    "Hay Al Hikma",
-    "Al Zaytoun",
-    "Al Wahda",
-    "Derb Mbasso",
-    "Route Tayret",
-    "Berramdane",
-    "Moulay Miloud",
-    "Moulay Mostfa",
-    "Benkhirane",
-    "Sammara",
-    "Amudu",
-    "Bangladesh",
-    "Hay Al Amal"
-]
-
-# FONCTION DE RECHERCHE
+from database import obtenir_connexion
 
 
 def rechercher_medecins(specialite, quartier):
 
-    # Vérifier si la spécialité est renseignée
+    connexion = obtenir_connexion()
+    curseur = connexion.cursor(dictionary=True)
 
-    if not specialite:
-        return {
-            "erreur": "Veuillez choisir une spécialité."
-        }
+    try:
+        requete = """
+            SELECT
+                m.id_medecin AS id,
+                m.nom_medecin AS nom,
+                s.nom_specialite AS specialite,
+                q.nom_quartier AS quartier,
+                m.adresse_cabinet AS adresse,
+                m.telephone AS telephone
+            FROM medecin m
+            JOIN specialite s
+                ON m.id_specialite = s.id_specialite
+            JOIN quartier q
+                ON m.id_quartier = q.id_quartier
+            WHERE s.nom_specialite = %s
+              AND q.nom_quartier = %s
+              AND m.statut_validation = 'valide'
+        """
 
-    # Vérifier si le quartier est renseigné
+        curseur.execute(requete, (specialite, quartier))
+        medecins = curseur.fetchall()
 
-    if not quartier:
-        return {
-            "erreur": "Veuillez choisir un quartier."
-        }
+        return medecins
 
-    # Vérifier si la spécialité existe
+    finally:
+        curseur.close()
+        connexion.close()
 
-    if specialite not in specialites_valides:
-        return {
-            "erreur": "Spécialité invalide."
-        }
+def obtenir_medecin(id_medecin):
 
-    # Vérifier si le quartier existe
+    connexion = obtenir_connexion()
+    curseur = connexion.cursor(dictionary=True)
 
-    if quartier not in quartiers_valides:
-        return {
-            "erreur": "Quartier invalide."
-        }
+    try:
+        requete = """
+            SELECT
+                m.id_medecin AS id,
+                m.nom_medecin AS nom,
+                s.nom_specialite AS specialite,
+                q.nom_quartier AS quartier,
+                m.adresse_cabinet AS adresse,
+                m.telephone AS telephone,
+                m.description AS description,
+                m.tarif AS tarif
+            FROM medecin m
+            JOIN specialite s
+                ON m.id_specialite = s.id_specialite
+            JOIN quartier q
+                ON m.id_quartier = q.id_quartier
+            WHERE m.id_medecin = %s
+              AND m.statut_validation = 'valide'
+        """
 
-    # Les critères sont valides
+        curseur.execute(requete, (id_medecin,))
+        medecin = curseur.fetchone()
 
-    return {
-        "message": "Critères de recherche valides.",
-        "specialite": specialite,
-        "quartier": quartier,
-        "medecins": []
-    }
+        return medecin
+
+    finally:
+        curseur.close()
+        connexion.close()
