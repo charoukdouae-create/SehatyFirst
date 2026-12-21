@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Profil du médecin | SehatyFirst</title>
+
+    
+</head>
+
+<body>
+
+    <header>
+        <h1>SehatyFirst</h1>
+        <p>Votre santé, notre priorité</p>
+    </header>
+
+    <main>
+
+        <h2>Profil du médecin</h2>
+
+        <div class="medecin-card">
+
+            <h3>{{ medecin.nom }}</h3>
+
+            <p>
+                <strong>Spécialité :</strong>
+                {{ medecin.specialite }}
+            </p>
+
+            <p>
+                <strong>Quartier :</strong>
+                {{ medecin.quartier }}
+            </p>
+
+            <p>
+                <strong>Adresse :</strong>
+                {{ medecin.adresse }}
+            </p>
+
+            <p>
+                <strong>Téléphone :</strong>
+                {{ medecin.telephone }}
+            </p>
+
+            <a href="/rendezvous?medecin_id={{ medecin.id }}">
+                Prendre un rendez-vous
+            </a>
+
+        </div>
+
+        <br>
+
+        <a href="/">Retour à l'accueil</a>
+
+    </main>
+
+</body>
+
+</html>
