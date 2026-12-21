@@ -1,0 +1,338 @@
+/* CONFIGURATION GENERALE */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f9fc;
+    color: #263746;
+    line-height: 1.6;
+}
+
+
+/* NAVIGATION */
+
+header {
+    background-color: white;
+    padding: 18px 7%;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo h1 {
+    color: #087e8b;
+    font-size: 27px;
+}
+
+.menu {
+    display: flex;
+    gap: 30px;
+}
+
+.menu a {
+    text-decoration: none;
+    color: #34495e;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.menu a:hover {
+    color: #087e8b;
+}
+
+.auth {
+    display: flex;
+    gap: 12px;
+}
+
+.auth a {
+    text-decoration: none;
+    color: #087e8b;
+    border: 1px solid #087e8b;
+    padding: 9px 18px;
+    border-radius: 7px;
+    transition: 0.3s;
+}
+
+.auth a:hover,
+.auth .btn-inscription {
+    background-color: #087e8b;
+    color: white;
+}
+
+
+/* SECTION ACCUEIL */
+
+.hero {
+    background: linear-gradient(135deg, #e2f5f5, #edf6ff);
+    padding: 75px 8% 85px;
+    text-align: center;
+}
+
+.badge {
+    display: inline-block;
+    background-color: white;
+    color: #087e8b;
+    padding: 8px 18px;
+    border-radius: 30px;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.hero h2 {
+    color: #164e63;
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.hero-content p {
+    color: #5d7180;
+    font-size: 17px;
+    max-width: 650px;
+    margin: auto;
+}
+
+
+/* FORMULAIRE */
+
+.search-box {
+    background-color: white;
+    max-width: 950px;
+    margin: 45px auto 0;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 8px 30px rgba(0, 70, 90, 0.10);
+    text-align: left;
+}
+
+.search-box h3 {
+    color: #164e63;
+    font-size: 23px;
+    margin-bottom: 5px;
+}
+
+.search-description {
+    color: #718096;
+    margin-bottom: 25px;
+}
+
+.search-box form {
+    display: flex;
+    align-items: end;
+    gap: 20px;
+}
+
+.form-group {
+    flex: 1;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 9px;
+    font-weight: bold;
+    color: #34495e;
+}
+
+.form-group select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d5e1e8;
+    border-radius: 7px;
+    background-color: white;
+    font-size: 14px;
+    color: #34495e;
+    outline: none;
+}
+
+.form-group select:focus {
+    border-color: #087e8b;
+}
+
+.search-box button {
+    background-color: #087e8b;
+    color: white;
+    border: none;
+    padding: 14px 22px;
+    border-radius: 7px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.search-box button:hover {
+    background-color: #065f68;
+}
+
+
+/* SPECIALITES */
+
+#specialites {
+    padding: 75px 8%;
+    text-align: center;
+}
+
+#specialites h2,
+#avantages h2 {
+    font-size: 30px;
+    color: #164e63;
+    margin-bottom: 12px;
+}
+
+.section-description {
+    color: #718096;
+    margin-bottom: 35px;
+}
+
+.specialites-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.specialite-card {
+    background-color: white;
+    width: 250px;
+    padding: 30px 22px;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+    transition: 0.3s;
+    border-bottom: 3px solid #087e8b;
+}
+
+.specialite-card:hover {
+    transform: translateY(-7px);
+}
+
+.icon {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.specialite-card h3 {
+    color: #087e8b;
+    margin-bottom: 10px;
+}
+
+.specialite-card p {
+    color: #718096;
+    font-size: 14px;
+}
+
+
+/* AVANTAGES */
+
+#avantages {
+    background-color: #eaf5f7;
+    padding: 75px 8%;
+    text-align: center;
+}
+
+.avantages-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 35px;
+    flex-wrap: wrap;
+}
+
+.avantage-card {
+    background-color: white;
+    width: 280px;
+    padding: 30px 25px;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.avantage-card:hover {
+    transform: translateY(-5px);
+}
+
+.avantage-card h3 {
+    color: #087e8b;
+    margin-bottom: 12px;
+}
+
+.avantage-card p {
+    color: #718096;
+    font-size: 14px;
+}
+
+
+/* FOOTER */
+
+footer {
+    background-color: #164e63;
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
+}
+
+footer h2 {
+    margin-bottom: 10px;
+}
+
+footer p {
+    font-size: 14px;
+    margin: 6px 0;
+    color: #d8e9ee;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+
+    nav {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .menu {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .search-box form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero h2 {
+        font-size: 29px;
+    }
+}
+
+@media (max-width: 500px) {
+
+    .hero {
+        padding: 55px 6%;
+    }
+
+    .hero h2 {
+        font-size: 25px;
+    }
+
+    #specialites,
+    #avantages {
+        padding: 50px 6%;
+    }
+
+    .auth {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
