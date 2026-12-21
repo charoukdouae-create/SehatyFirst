@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Prendre un rendez-vous | SehatyFirst</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h1>SehatyFirst</h1>
+        <p>Votre santé, notre priorité</p>
+    </header>
+
+    <main>
+
+        <h2>Prendre un rendez-vous</h2>
+
+        <p>Veuillez remplir les informations suivantes :</p>
+
+        <form action="/rendezvous" method="POST">
+
+            <input type="hidden" name="medecin_id" value="{{ medecin_id }}">
+
+            <label for="date_rendezvous">Date du rendez-vous :</label>
+            <br>
+            <input type="date" id="date_rendezvous"
+                   name="date_rendezvous" required>
+
+            <br><br>
+
+            <label for="heure_rendezvous">Heure souhaitée :</label>
+            <br>
+            <input type="time" id="heure_rendezvous"
+                   name="heure_rendezvous" required>
+
+            <br><br>
+
+            <label for="motif">Motif du rendez-vous :</label>
+            <br>
+            <textarea id="motif" name="motif"
+                      placeholder="Expliquez brièvement le motif de votre consultation..."
+                      required></textarea>
+
+            <br><br>
+
+            <button type="submit">Envoyer ma demande</button>
+
+        </form>
+
+        <br>
+
+        <a href="/">Retour à l'accueil</a>
+
+    </main>
+
+</body>
+
+</html>
