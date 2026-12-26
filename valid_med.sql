@@ -3,7 +3,7 @@ USE sehaty;
 DROP PROCEDURE IF EXISTS valider_medecin;
 DROP PROCEDURE IF EXISTS refuser_medecin;
 DROP PROCEDURE IF EXISTS afficher_medecins_en_attente;
-DELIMITER //
+DELIMITER // 
 
 CREATE PROCEDURE valider_medecin(IN p_id_medecin INT)
 BEGIN
