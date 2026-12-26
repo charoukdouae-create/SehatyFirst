@@ -1,4 +1,4 @@
-USE sehaty;
+ USE sehaty;
 DROP PROCEDURE IF EXISTS inscrire_utilisateur;   
 DROP PROCEDURE IF EXISTS inscrire_patient;
 DROP PROCEDURE IF EXISTS inscrire_medecin;
