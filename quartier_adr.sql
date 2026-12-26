@@ -5,7 +5,7 @@ CREATE TEMPORARY TABLE regle_quartier (
   id_regle     INT AUTO_INCREMENT PRIMARY KEY,
   priorite     TINYINT      NOT NULL,
   motif        VARCHAR(150) NOT NULL,
-  nom_quartier VARCHAR(80)  NOT NULL
+  nom_quartier VARCHAR(80)  NOT NULL 
 );
 
 INSERT INTO regle_quartier (priorite, motif, nom_quartier) VALUES
