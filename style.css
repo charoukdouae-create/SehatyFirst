@@ -336,3 +336,38 @@ footer p {
         justify-content: center;
     }
 }
+.patient {
+    max-width: 480px;
+    margin: 40px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    text-align: center;
+}
+.patient h1, .patient h3 { color: #1f5f66; }
+.patient form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 20px 0;
+    text-align: left;
+}
+.patient input {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #ccd;
+    border-radius: 8px;
+}
+.patient button {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    background: #1f6f6f;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
