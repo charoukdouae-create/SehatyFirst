@@ -26,9 +26,18 @@
             </div>
 
             <div class="auth">
-                <a href="/connexion">Connexion</a>
-                <a href="/inscription" class="btn-inscription">Inscription</a>
-            </div>
+    {% if session.get("id_patient") %}
+        <span>Bonjour {{ session.get("nom") }} !</span>
+        <a href="/mes-rendezvous">Mes rendez-vous</a>
+        <a href="/deconnexion">Déconnexion</a>
+    {% elif session.get("id_medecin") %}
+        <a href="/medecin">Mon espace médecin</a>
+        <a href="/deconnexion">Déconnexion</a>
+    {% else %}
+        <a href="/connexion">Espace patient</a>
+        <a href="/medecin">Espace médecin</a>
+    {% endif %}
+</div>
         </nav>
     </header>
 
@@ -76,7 +85,7 @@
                             <option value="Dermatologie">Dermatologie</option>
                             <option value="Pédiatrie">Pédiatrie</option>
                             <option value="Gynécologie">Gynécologie</option>
-                            <option value="psychiatrie">psychiatrie</option>
+                            <option value="psychiatrie">Psychiatrie</option>
                             <option value="Orthopédie">Orthopédie</option>
                             <option value="Neurologie">Neurologie</option>
                             <option value="Oncologie">Oncologie</option>
@@ -88,7 +97,7 @@
                             <option value="Néphrologie">Néphrologie</option>
                             <option value="Gastro-entérologie">Gastro-entérologie</option>
                             <option value="Médecine interne">Médecine interne</option>
-                            <option value="Dentisterie">Dentisterie</option>
+                            <option value="Médecine dentaire">Médecine dentaire</option>
 
                         </select>
 
@@ -99,68 +108,71 @@
 
                         <label for="quartier">Quartier à Oujda</label>
 
-                        <select name="quartier" id="quartier" required>
-
-                            <option value="">Choisir un quartier</option>
-
-                            <option value="Centre-ville">Centre-ville</option>
-                            <option value="Lazaret">Lazaret</option>
-                            <option value="Hay Al Qods">Hay Al Qods</option>
-                            <option value="Sidi Yahya">Sidi Yahya</option>
-                            <option value="Hay Al Massira">Hay Al Massira</option>
-                            <option value="Hay Andalous">Hay Andalous</option>
-                            <option value="Hay Salam">Hay Salam</option>
-                            <option value="Hay Al Wifaq">Hay Al Wifaq</option>
-                            <option value="Hay Filahi">Hay Filahi</option>
-                            <option value="Village Toba">Village Toba</option>
-                            <option value="Village Si Lakhdar">Village Si Lakhdar</option>
-                            <option value="Village Nagadi">Village Nagadi</option>
-                            <option value="Hay Lmarche">Hay Lmarche</option>
-                            <option value="El Aounia">El Aounia</option>
-                            <option value="Village Jdid">Village Jdid</option>
-                            <option value="Hay El Hassani">Hay El Hassani</option>
-                            <option value="Vietnam">Vietnam</option>
-                            <option value="Souk Laghzale">Souk Laghzale</option>
-                            <option value="Hay Mohamadi">Hay Mohamadi</option>
-                            <option value="Tennis">Tennis</option>
-                            <option value="Lafaguigue">Lafaguigue</option>
-                            <option value="Mir Ali">Mir Ali</option>
-                            <option value="Lamhala">Lamhala</option>
-                            <option value="Oued Nachef">Oued Nachef</option>
-                            <option value="Medicina">Medicina</option>
-                            <option value="Castillo de Agua">Castillo de Agua</option>
-                            <option value="Kodaan">Kodaan</option>
-                            <option value="Maqsem">Maqsem</option>
-                            <option value="Bouknadl">Bouknadl</option>
-                            <option value="Nueva Medina">Nueva Medina</option>
-                            <option value="Chaouf">Chaouf</option>
-                            <option value="Boudir">Boudir</option>
-                            <option value="Dhar Lamhalla">Dhar Lamhalla</option>
-                            <option value="Mexico">Mexico</option>
-                            <option value="Al Fath">Al Fath</option>
-                            <option value="Riad">Riad</option>
-                            <option value="Al Jaouhara">Al Jaouhara</option>
-                            <option value="Ennsar">Ennsar</option>
-                            <option value="Hay Saâda">Hay Saâda</option>
-                            <option value="Rja f Allah">Rja f Allah</option>
-                            <option value="Al Irfane">Al Irfane</option>
-                            <option value="Les Iris">Les Iris</option>
-                            <option value="Hay Errabie">Hay Errabie</option>
-                            <option value="Hay Al Hikma">Hay Al Hikma</option>
-                            <option value="Al Zaytoun">Al Zaytoun</option>
-                            <option value="Al Wahda">Al Wahda</option>
-                            <option value="Derb Mbasso">Derb Mbasso</option>
-                            <option value="Route Tayret">Route Tayret</option>
-                            <option value="Berramdane">Berramdane</option>
-                            <option value="Moulay Miloud">Moulay Miloud</option>
-                            <option value="Moulay Mostfa">Moulay Mostfa</option>
-                            <option value="Benkhirane">Benkhirane</option>
-                            <option value="Sammara">Sammara</option>
-                            <option value="Amudu">Amudu</option>
-                            <option value="Bangladesh">Bangladesh</option>
-                            <option value="Hay Al Amal">Hay Al Amal</option>
+                        <select name="quartier" id="quartier" >
+                            
+                            <label for="id_quartier">Quartier</label>
+                            <option value="">Tous les quartier</option>
+                            <option value="1">Centre-ville</option>
+    <option value="2">Lazaret</option>
+    <option value="3">Hay Al Qods</option>
+    <option value="4">Sidi Yahya</option>
+    <option value="5">Hay Al Massira</option>
+    <option value="6">Hay Andalous</option>
+    <option value="7">Hay Salam</option>
+    <option value="8">Hay Al Wifaq</option>
+    <option value="9">Hay Filahi</option>
+    <option value="10">Village Toba</option>
+    <option value="11">Village Si Lakhdar</option>
+    <option value="12">Village Nagadi</option>
+    <option value="13">Hay Lmarche</option>
+    <option value="14">El Aounia</option>
+    <option value="15">Village Jdid</option>
+    <option value="16">Hay El Hassani</option>
+    <option value="17">Vietnam</option>
+    <option value="18">Souk Laghzale</option>
+    <option value="19">Hay Mohamadi</option>
+    <option value="20">Tennis</option>
+    <option value="21">Lafaguigue</option>
+    <option value="22">Mir Ali</option>
+    <option value="23">Lamhala</option>
+    <option value="24">Oued Nachef</option>
+    <option value="25">Medicina</option>
+    <option value="26">Castillo de Agua</option>
+    <option value="27">Kodaan</option>
+    <option value="28">Maqsem</option>
+    <option value="29">Bouknadl</option>
+    <option value="30">Nueva Medina</option>
+    <option value="31">Chaouf</option>
+    <option value="32">Boudir</option>
+    <option value="33">Dhar Lamhalla</option>
+    <option value="34">Mexico</option>
+    <option value="35">Al Fath</option>
+    <option value="36">Riad</option>
+    <option value="37">Al Jaouhara</option>
+    <option value="38">Ennsar</option>
+    <option value="39">Hay Saâda</option>
+    <option value="40">Rja f Allah</option>
+    <option value="41">Al Irfane</option>
+    <option value="42">Les Iris</option>
+    <option value="43">Hay Errabie</option>
+    <option value="44">Hay Al Hikma</option>
+    <option value="45">Al Zaytoun</option>
+    <option value="46">Al Wahda</option>
+    <option value="47">Derb Mbasso</option>
+    <option value="48">Route Tayret</option>
+    <option value="49">Berramdane</option>
+    <option value="50">Moulay Miloud</option>
+    <option value="51">Moulay Mostfa</option>
+    <option value="52">Benkhirane</option>
+    <option value="53">Sammara</option>
+    <option value="54">Amudu</option>
+    <option value="55">Bangladesh</option>
+    <option value="56">Hay Al Amal</option>
+    <option value="65">Oujda</option>
 
                         </select>
+            
+    
 
                     </div>
 
@@ -199,7 +211,7 @@
 
                 <div class="specialite-card">
                     <div class="icon">🦷</div>
-                    <h3>Dentisterie</h3>
+                    <h3>Médecine dentaire</h3>
                     <p>Des soins pour votre santé bucco-dentaire.</p>
                 </div>
 
