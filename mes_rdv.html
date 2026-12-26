@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Mes rendez-vous</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="patient">
+    <h1>Mes rendez-vous</h1>
+    {% for r in rdvs %}
+        <h3>{{ r.medecin }} ({{ r.nom_specialite }})</h3>
+        <p>{{ r.date_rdv }} à {{ r.heure }} : {{ r.statut }}</p>
+        {% if r.statut in ['en_attente', 'accepte', 'reporte'] %}
+        <form action="/annuler/{{ r.id_rdv }}" method="POST">
+            <button type="submit">Annuler</button>
+        </form>
+        {% endif %}
+        <hr>
+    {% else %}
+        <p>Aucun rendez-vous.</p>
+    {% endfor %}
+    <a href="/">Retour à l'accueil</a>
+</body>
+</html>

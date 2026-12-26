@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Espace médecin</title>
+</head>
+<body>
+<h1>Espace médecin</h1>
+
+{% if not connecte %}
+  <form method="POST">
+    <input type="email" name="email" placeholder="Email" required>
+    <input type="password" name="mdp" placeholder="Mot de passe" required>
+    <button type="submit">Se connecter</button>
+  </form>
+{% else %}
+  {% for r in rdvs %}
+    <p>{{ r.prenom_patient }} {{ r.nom_patient }} :
+       {{ r.date_rdv }} à {{ r.heure }} ({{ r.statut }})</p>
+    {% if r.statut == 'en_attente' %}
+      <form method="POST" action="/medecin/rdv/{{ r.id_rdv }}">
+        <button name="decision" value="accepte">Accepter</button>
+        <button name="decision" value="refuse">Refuser</button>
+      </form>
+    {% endif %}
+  {% else %}
+    <p>Aucun rendez-vous.</p>
+  {% endfor %}
+  <a href="/deconnexion">Déconnexion</a>
+{% endif %}
+</body>
+</html>

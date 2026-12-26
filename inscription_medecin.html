@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<body class="patient">
+<h1>Inscription médecin</h1>
+{% if message %}<p>{{ message }}</p>{% endif %}
+<form method="POST">
+  <input name="nom" placeholder="Nom" required>
+  <input name="prenom" placeholder="Prénom" required>
+  <input type="email" name="email" placeholder="Email" required>
+  <input type="password" name="mdp" placeholder="Mot de passe" required>
+  <input name="telephone" placeholder="Téléphone" required>
+  <input name="cabinet" placeholder="Nom du cabinet" required>
+  <input name="adresse" placeholder="Adresse du cabinet" required>
+  <select name="specialite" required>
+    {% for s in specialites %}
+    <option value="{{ s.id_specialite }}">{{ s.nom_specialite }}</option>
+    {% endfor %}
+  </select>
+  <select name="quartier" required>
+    {% for q in quartiers %}
+    <option value="{{ q.id_quartier }}">{{ q.nom_quartier }}</option>
+    {% endfor %}
+  </select>
+  <button>Envoyer ma demande</button>
+</form>
+<a href="/medecin">Retour</a>
+</body>

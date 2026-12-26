@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Résultats | SehatyFirst</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h1>SehatyFirst</h1>
+        <p>Votre santé, notre priorité</p>
+    </header>
+
+    <main>
+        <h2>Résultats de votre recherche</h2>
+
+        <p><strong>Spécialité :</strong> {{ specialite }}</p>
+        <p><strong>Quartier :</strong> {{ quartier }}</p>
+
+        <hr>
+
+        <h2>Médecins disponibles</h2>
+
+        {% if medecins %}
+
+            {% for medecin in medecins %}
+
+                <div class="medecin-card">
+
+                    <h3>Dr {{ medecin.nom }}</h3>
+
+                    <p>Spécialité : {{ medecin.specialite }}</p>
+
+                    <p>Quartier : {{ medecin.quartier }}</p>
+
+                    <p>Adresse : {{ medecin.adresse }}</p>
+
+                    <p>Téléphone : {{ medecin.telephone }}</p>
+
+                    <a href="/medecin/{{ medecin.id }}">
+                        Voir le profil
+                    </a>
+
+                </div>
+
+                <hr>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p>Aucun médecin validé ne correspond à vos critères.</p>
+
+        {% endif %}
+
+        <br>
+
+        <a href="/">Retour à l'accueil</a>
+
+    </main>
+
+</body>
+</html>
