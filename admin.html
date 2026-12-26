@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Administration</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="patient">
+  <h1>Administration</h1>
+  {% if not connecte %}
+    <form method="POST">
+      <input type="text" name="identifiant" placeholder="Identifiant" required>
+      <input type="password" name="mdp" placeholder="Mot de passe" required>
+      <button>Se connecter</button>
+    </form>
+  {% else %}
+    <p>Bonjour {{ connecte }}</p>
+    {% for m in medecins %}
+      <h3>{{ m.nom_medecin }}</h3>
+      <p>{{ m.nom_specialite }}, {{ m.nom_quartier }}<br>{{ m.telephone }}</p>
+      <form method="POST" action="{{ url_for('decision_medecin', id_medecin=m.id_medecin) }}">
+        <input type="hidden" name="jeton" value="{{ session['jeton'] }}">
+        <button name="decision" value="valider">Valider</button>
+        <button name="decision" value="refuser">Refuser</button>
+      </form>
+      <hr>
+    {% else %}
+      <p>Aucun médecin en attente.</p>
+    {% endfor %}
+    <a href="/deconnexion">Déconnexion</a>
+  {% endif %}
+</body>
+</html>

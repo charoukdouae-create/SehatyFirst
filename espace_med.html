@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Espace médecin</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="patient">
+  <h1>Espace médecin</h1>
+  {% if not connecte %}
+    <form method="POST">
+      <input type="email" name="email" placeholder="Email" required>
+      <input type="password" name="mdp" placeholder="Mot de passe" required>
+      <button>Se connecter</button>
+    </form>
+    <a href="/inscription-medecin">Créer un compte médecin</a><br>
+    <a href="/">Retour à l’accueil</a>
+  {% else %}
+    {% for r in rdvs %}
+      <h3>{{ r.prenom_patient }} {{ r.nom_patient }}</h3>
+      <p>{{ r.date_rdv }} à {{ r.heure }} : {{ r.statut }}</p>
+      {% if r.statut == 'en_attente' %}
+        <form method="POST" action="/medecin/rdv/{{ r.id_rdv }}">
+          <button name="decision" value="accepte">Accepter</button>
+          <button name="decision" value="refuse" style="background:#b94a48">Refuser</button>
+        </form>
+      {% endif %}
+      <hr>
+    {% else %}
+      <p>Aucun rendez-vous.</p>
+    {% endfor %}
+
+   {% set noms = ["Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi","Dimanche"] %}
+<h3>Ajouter un créneau</h3>
+<form method="POST" action="/medecin/dispo">
+  {% for nom in noms %}
+    <label><input type="checkbox" name="jours" value="{{ loop.index }}"
+      style="display:inline;width:auto"> {{ nom }}</label>
+  {% endfor %}
+  <label>De <input type="time" name="debut" required></label>
+  <label>À <input type="time" name="fin" required></label>
+  <button>Ajouter</button>
+</form>
+
+<h3>Mes créneaux</h3>
+{% for jour, debut, fin in horaires %}
+  <form method="POST" action="/medecin/dispo/supprimer">
+    <span>{{ noms[jour - 1] }} : {{ debut }} à {{ fin }}</span>
+    <input type="hidden" name="jour" value="{{ jour }}">
+    <input type="hidden" name="debut" value="{{ debut }}">
+    <input type="hidden" name="fin" value="{{ fin }}">
+    <button style="background:#b94a48">Supprimer</button>
+  </form>
+{% else %}
+  <p>Aucun créneau.</p>
+{% endfor %}
+    <a href="/deconnexion">Déconnexion</a>
+  {% endif %}
+</body>
+</html>
