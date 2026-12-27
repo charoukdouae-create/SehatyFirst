@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Mes patients</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="patient">
+  <h1>Mes patients</h1>
+  {% for p in patients %}
+    <h3><a href="/medecin/patients/{{ p.id_utilisateur }}">{{ p.prenom }} {{ p.nom }}</a></h3>
+    <a href="/medecin/patients/{{ p.id_utilisateur }}/documents">Documents</a>
+  {% else %}
+    <p>Aucun patient.</p>
+  {% endfor %}
+  <a href="/medecin">Retour</a>
+</body>
+</html>

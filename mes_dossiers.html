@@ -1,0 +1,17 @@
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script src="{{ url_for('static', filename='script.js') }}" defer></script>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<body class="patient">
+  <h1>Mes dossiers</h1>
+  {% for c in consultations %}
+    <h3>{{ c.date_rdv }} : {{ c.medecin }}</h3>
+    <p>Diagnostic : {{ c.diagnostic }}</p>
+    <p>Traitement : {{ c.traitement }}</p>
+    <p>Observation : {{ c.observation }}</p>
+  {% else %}
+    <p>Aucune consultation.</p>
+  {% endfor %}
+  <a href="/mes-documents">Mes documents</a>
+</body>
