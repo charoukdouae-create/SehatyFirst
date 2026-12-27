@@ -1,0 +1,17 @@
+from services import ajouter_consultation
+
+@app.route("/medecin/consultation/<int:id_rdv>", methods=["GET", "POST"])
+def ecrire_consultation(id_rdv):
+    if not session.get("id_medecin"):
+        return redirect("/medecin")
+    message = ""
+    if request.method == "POST":
+        try:
+            ajouter_consultation(id_rdv, session["id_medecin"],
+                request.form["diagnostic"],
+                request.form["traitement"],
+                request.form["observation"])
+            return redirect("/medecin")
+        except Exception as e:
+            message = getattr(e, "msg", "Erreur")
+    return render_template("consultation.html", message=message)
