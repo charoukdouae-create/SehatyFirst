@@ -1,85 +1,61 @@
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>SehatyFirst | Trouvez votre médecin à Oujda</title>
-
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
 </head>
-
 <body>
-
     <!-- NAVIGATION -->
     <header>
         <nav>
             <div class="logo">
                 <h1>SehatyFirst</h1>
             </div>
-
             <div class="menu">
                 <a href="/">Accueil</a>
                 <a href="#specialites">Spécialités</a>
                 <a href="#avantages">Nos avantages</a>
             </div>
-
             <div class="auth">
-    {% if session.get("id_patient") %}
-        <span>Bonjour {{ session.get("nom") }} !</span>
-        <a href="/mes-rendezvous">Mes rendez-vous</a>
-        <a href="/deconnexion">Déconnexion</a>
-    {% elif session.get("id_medecin") %}
-        <a href="/medecin">Mon espace médecin</a>
-        <a href="/deconnexion">Déconnexion</a>
-    {% else %}
-        <a href="/connexion">Espace patient</a>
-        <a href="/medecin">Espace médecin</a>
-    {% endif %}
-</div>
+                {% if session.get("id_patient") %}
+                    <span>Bonjour {{ session.get("nom") }} !</span>
+                    <a href="/mes-rendezvous">Mes rendez-vous</a>
+                    <a href="/deconnexion">Déconnexion</a>
+                {% elif session.get("id_medecin") %}
+                    <a href="/medecin">Mon espace médecin</a>
+                    <a href="/deconnexion">Déconnexion</a>
+                {% else %}
+                    <a href="/connexion">Espace patient</a>
+                    <a href="/medecin">Espace médecin</a>
+                {% endif %}
+            </div>
         </nav>
     </header>
-
-
     <!-- SECTION ACCUEIL -->
     <main>
-
         <section class="hero">
-
             <div class="hero-content">
-
                 <span class="badge">Votre santé, notre priorité</span>
-
                 <h2>Trouvez le bon médecin à Oujda</h2>
-
                 <p>
                     Découvrez les professionnels de santé près de chez vous
                     et prenez rendez-vous facilement.
                 </p>
-
             </div>
-
-
             <!-- FORMULAIRE DE RECHERCHE -->
-            <div class="search-box">
-
+            <div class="search-box" id="recherche">
                 <h3>Rechercher un médecin</h3>
-
                 <p class="search-description">
                     Choisissez une spécialité et un quartier pour trouver votre médecin.
                 </p>
-
                 <form action="/recherche" method="GET">
-
                     <div class="form-group">
-
                         <label for="specialite">Spécialité médicale</label>
-
                         <select name="specialite" id="specialite" required>
-
                             <option value="">Choisir une spécialité</option>
-
                             <option value="Médecine générale">Médecine générale</option>
                             <option value="Cardiologie">Cardiologie</option>
                             <option value="Dermatologie">Dermatologie</option>
@@ -98,175 +74,129 @@
                             <option value="Gastro-entérologie">Gastro-entérologie</option>
                             <option value="Médecine interne">Médecine interne</option>
                             <option value="Médecine dentaire">Médecine dentaire</option>
-
                         </select>
-
                     </div>
-
-
                     <div class="form-group">
-
                         <label for="quartier">Quartier à Oujda</label>
-
-                        <select name="quartier" id="quartier" >
-                            
-                            <label for="id_quartier">Quartier</label>
-                            <option value="">Tous les quartier</option>
+                        <select name="quartier" id="quartier">
+                            <option value="">Tous les quartiers</option>
                             <option value="1">Centre-ville</option>
-    <option value="2">Lazaret</option>
-    <option value="3">Hay Al Qods</option>
-    <option value="4">Sidi Yahya</option>
-    <option value="5">Hay Al Massira</option>
-    <option value="6">Hay Andalous</option>
-    <option value="7">Hay Salam</option>
-    <option value="8">Hay Al Wifaq</option>
-    <option value="9">Hay Filahi</option>
-    <option value="10">Village Toba</option>
-    <option value="11">Village Si Lakhdar</option>
-    <option value="12">Village Nagadi</option>
-    <option value="13">Hay Lmarche</option>
-    <option value="14">El Aounia</option>
-    <option value="15">Village Jdid</option>
-    <option value="16">Hay El Hassani</option>
-    <option value="17">Vietnam</option>
-    <option value="18">Souk Laghzale</option>
-    <option value="19">Hay Mohamadi</option>
-    <option value="20">Tennis</option>
-    <option value="21">Lafaguigue</option>
-    <option value="22">Mir Ali</option>
-    <option value="23">Lamhala</option>
-    <option value="24">Oued Nachef</option>
-    <option value="25">Medicina</option>
-    <option value="26">Castillo de Agua</option>
-    <option value="27">Kodaan</option>
-    <option value="28">Maqsem</option>
-    <option value="29">Bouknadl</option>
-    <option value="30">Nueva Medina</option>
-    <option value="31">Chaouf</option>
-    <option value="32">Boudir</option>
-    <option value="33">Dhar Lamhalla</option>
-    <option value="34">Mexico</option>
-    <option value="35">Al Fath</option>
-    <option value="36">Riad</option>
-    <option value="37">Al Jaouhara</option>
-    <option value="38">Ennsar</option>
-    <option value="39">Hay Saâda</option>
-    <option value="40">Rja f Allah</option>
-    <option value="41">Al Irfane</option>
-    <option value="42">Les Iris</option>
-    <option value="43">Hay Errabie</option>
-    <option value="44">Hay Al Hikma</option>
-    <option value="45">Al Zaytoun</option>
-    <option value="46">Al Wahda</option>
-    <option value="47">Derb Mbasso</option>
-    <option value="48">Route Tayret</option>
-    <option value="49">Berramdane</option>
-    <option value="50">Moulay Miloud</option>
-    <option value="51">Moulay Mostfa</option>
-    <option value="52">Benkhirane</option>
-    <option value="53">Sammara</option>
-    <option value="54">Amudu</option>
-    <option value="55">Bangladesh</option>
-    <option value="56">Hay Al Amal</option>
-    <option value="65">Oujda</option>
-
+                            <option value="2">Lazaret</option>
+                            <option value="3">Hay Al Qods</option>
+                            <option value="4">Sidi Yahya</option>
+                            <option value="5">Hay Al Massira</option>
+                            <option value="6">Hay Andalous</option>
+                            <option value="7">Hay Salam</option>
+                            <option value="8">Hay Al Wifaq</option>
+                            <option value="9">Hay Filahi</option>
+                            <option value="10">Village Toba</option>
+                            <option value="11">Village Si Lakhdar</option>
+                            <option value="12">Village Nagadi</option>
+                            <option value="13">Hay Lmarche</option>
+                            <option value="14">El Aounia</option>
+                            <option value="15">Village Jdid</option>
+                            <option value="16">Hay El Hassani</option>
+                            <option value="17">Vietnam</option>
+                            <option value="18">Souk Laghzale</option>
+                            <option value="19">Hay Mohamadi</option>
+                            <option value="20">Tennis</option>
+                            <option value="21">Lafaguigue</option>
+                            <option value="22">Mir Ali</option>
+                            <option value="23">Lamhala</option>
+                            <option value="24">Oued Nachef</option>
+                            <option value="25">Medicina</option>
+                            <option value="26">Castillo de Agua</option>
+                            <option value="27">Kodaan</option>
+                            <option value="28">Maqsem</option>
+                            <option value="29">Bouknadl</option>
+                            <option value="30">Nueva Medina</option>
+                            <option value="31">Chaouf</option>
+                            <option value="32">Boudir</option>
+                            <option value="33">Dhar Lamhalla</option>
+                            <option value="34">Mexico</option>
+                            <option value="35">Al Fath</option>
+                            <option value="36">Riad</option>
+                            <option value="37">Al Jaouhara</option>
+                            <option value="38">Ennsar</option>
+                            <option value="39">Hay Saâda</option>
+                            <option value="40">Rja f Allah</option>
+                            <option value="41">Al Irfane</option>
+                            <option value="42">Les Iris</option>
+                            <option value="43">Hay Errabie</option>
+                            <option value="44">Hay Al Hikma</option>
+                            <option value="45">Al Zaytoun</option>
+                            <option value="46">Al Wahda</option>
+                            <option value="47">Derb Mbasso</option>
+                            <option value="48">Route Tayret</option>
+                            <option value="49">Berramdane</option>
+                            <option value="50">Moulay Miloud</option>
+                            <option value="51">Moulay Mostfa</option>
+                            <option value="52">Benkhirane</option>
+                            <option value="53">Sammara</option>
+                            <option value="54">Amudu</option>
+                            <option value="55">Bangladesh</option>
+                            <option value="56">Hay Al Amal</option>
+                            <option value="65">Oujda</option>
                         </select>
-            
-    
-
                     </div>
-
-
                     <button type="submit">Rechercher un médecin</button>
-
                 </form>
-
             </div>
-
         </section>
-
-
         <!-- SPECIALITES -->
         <section id="specialites">
-
             <h2>Nos spécialités médicales</h2>
-
             <p class="section-description">
                 Retrouvez différentes spécialités médicales à Oujda.
             </p>
-
             <div class="specialites-container">
-
                 <div class="specialite-card">
                     <div class="icon">❤️</div>
                     <h3>Cardiologie</h3>
                     <p>Les spécialistes du cœur et du système cardiovasculaire.</p>
                 </div>
-
                 <div class="specialite-card">
                     <div class="icon">🩺</div>
                     <h3>Médecine générale</h3>
                     <p>Des professionnels pour le suivi général de votre santé.</p>
                 </div>
-
                 <div class="specialite-card">
                     <div class="icon">🦷</div>
                     <h3>Médecine dentaire</h3>
                     <p>Des soins pour votre santé bucco-dentaire.</p>
                 </div>
-
                 <div class="specialite-card">
                     <div class="icon">👶</div>
                     <h3>Pédiatrie</h3>
                     <p>Des spécialistes de la santé des enfants.</p>
                 </div>
-
             </div>
-
         </section>
-
-
         <!-- AVANTAGES -->
         <section id="avantages">
-
             <h2>Pourquoi choisir SehatyFirst ?</h2>
-
             <div class="avantages-container">
-
                 <div class="avantage-card">
                     <h3>Recherche locale</h3>
                     <p>Trouvez des médecins dans les quartiers d'Oujda.</p>
                 </div>
-
                 <div class="avantage-card">
                     <h3>Gain de temps</h3>
                     <p>Recherchez rapidement un professionnel adapté à vos besoins.</p>
                 </div>
-
                 <div class="avantage-card">
                     <h3>Rendez-vous en ligne</h3>
                     <p>Envoyez votre demande de rendez-vous facilement.</p>
                 </div>
-
             </div>
-
         </section>
-
     </main>
-
-
     <!-- FOOTER -->
     <footer>
-
         <h2>SehatyFirst</h2>
-
         <p>Votre santé, notre priorité.</p>
-
         <p>Plateforme médicale dédiée à la ville d'Oujda.</p>
-
         <p>© 2026 SehatyFirst - Tous droits réservés.</p>
-
     </footer>
-
 </body>
 </html>
