@@ -1,67 +1,134 @@
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Résultats | SehatyFirst</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
 </head>
-
-<body>
-
-    <header>
-        <h1>SehatyFirst</h1>
-        <p>Votre santé, notre priorité</p>
+<body class="page-resultats">
+    <!-- NAVIGATION -->
+    <header class="result-header">
+        <nav class="result-nav">
+            <h1>SehatyFirst<span>.</span></h1>
+            <div class="result-links">
+                <a href="/">Accueil</a>
+                <a href="/#recherche">Nouvelle recherche</a>
+            </div>
+        </nav>
     </header>
-
-    <main>
-        <h2>Résultats de votre recherche</h2>
-
-        <p><strong>Spécialité :</strong> {{ specialite }}</p>
-        <p><strong>Quartier :</strong> {{ quartier }}</p>
-
-        <hr>
-
-        <h2>Médecins disponibles</h2>
-
-        {% if medecins %}
-
+    <main class="result-main">
+        <!-- TITRE -->
+        <section class="result-intro">
+            <span class="badge">Médecins à Oujda</span>
+            <h2>Les médecins disponibles</h2>
+            <p>
+                Résultats pour :
+                <strong>{{ request.args.get('specialite', '') }}</strong>
+            </p>
+            {% if request.args.get('quartier') %}
+                <p>
+                    Quartier sélectionné :
+                    <strong>{{ request.args.get('quartier') }}</strong>
+                </p>
+            {% endif %}
+        </section>
+        <!-- LISTE DES MEDECINS -->
+        <section class="result-list">
             {% for medecin in medecins %}
-
-                <div class="medecin-card">
-
-                    <h3>Dr {{ medecin.nom }}</h3>
-
-                    <p>Spécialité : {{ medecin.specialite }}</p>
-
-                    <p>Quartier : {{ medecin.quartier }}</p>
-
-                    <p>Adresse : {{ medecin.adresse }}</p>
-
-                    <p>Téléphone : {{ medecin.telephone }}</p>
-
-                    <a href="/medecin/{{ medecin.id }}">
-                        Voir le profil
-                    </a>
-
+                {% set s = (medecin.specialite or '')|lower %}
+                <article class="med-card">
+                    <div class="med-icone">
+                        {% if 'dentaire' in s %}
+                            🦷
+                        {% elif 'cardio' in s %}
+                            ❤️
+                        {% elif 'psych' in s %}
+                            🧠
+                        {% elif 'pédia' in s %}
+                            👶
+                        {% elif 'ophtalmo' in s %}
+                            👁️
+                        {% elif 'gyn' in s %}
+                            🤰
+                        {% elif 'dermato' in s %}
+                            🧴
+                        {% else %}
+                            🩺
+                        {% endif %}
+                    </div>
+                    <div class="med-info">
+                        <h3>Dr {{ medecin.nom }}</h3>
+                        <span class="med-specialite">
+                            {{ medecin.specialite }}
+                        </span>
+                        <p class="med-quartier">
+                            📍 {{ medecin.quartier }}
+                        </p>
+                        <p class="med-adresse">
+                            <span>Adresse :</span>
+                            <a href="https://www.google.com/maps/search/?api=1&query={{ (medecin.adresse ~ ', Oujda')|urlencode }}"
+                               target="_blank"
+                               rel="noopener">
+                                {{ medecin.adresse }}
+                            </a>
+                        </p>
+                        {% if medecin.telephone %}
+                            <p class="med-telephone">
+                                📞
+                                <a href="tel:{{ medecin.telephone }}">
+                                    {{ medecin.telephone }}
+                                </a>
+                            </p>
+                        {% endif %}
+                        <div class="med-disponibilite">
+                            {% if medecin.en_ligne %}
+                                <span class="status-online">
+                                    ✓ Rendez-vous en ligne
+                                </span>
+                            {% else %}
+                                <span class="status-offline">
+                                    Sur appel uniquement
+                                </span>
+                            {% endif %}
+                        </div>
+                        {% if medecin.description %}
+                            <p class="med-description">
+                                {{ medecin.description }}
+                            </p>
+                        {% endif %}
+                        {% if medecin.tarif %}
+                            <p class="med-tarif">
+                                💰 Tarif : {{ medecin.tarif }} DH
+                            </p>
+                        {% endif %}
+                        {% if medecin.en_ligne %}
+                            <a class="btn-rendezvous"
+                               href="/medecin/{{ medecin.id }}">
+                                Prendre rendez-vous →
+                            </a>
+                        {% endif %}
+                    </div>
+                </article>
+            {% else %}
+                <div class="no-result">
+                    <div>🔍</div>
+                    <h3>Aucun médecin trouvé</h3>
+                    <p>
+                        Aucun médecin ne correspond à votre recherche.
+                        Essayez une autre spécialité ou un autre quartier.
+                    </p>
+                    <a href="/#recherche">Nouvelle recherche</a>
                 </div>
-
-                <hr>
-
             {% endfor %}
-
-        {% else %}
-
-            <p>Aucun médecin validé ne correspond à vos critères.</p>
-
-        {% endif %}
-
-        <br>
-
-        <a href="/">Retour à l'accueil</a>
-
+        </section>
     </main>
-
+    <!-- FOOTER -->
+    <footer class="result-footer">
+        <h2>SehatyFirst</h2>
+        <p>Votre santé, notre priorité.</p>
+        <p>© 2026 SehatyFirst - Oujda</p>
+    </footer>
 </body>
 </html>
