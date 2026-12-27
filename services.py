@@ -7,13 +7,15 @@ from werkzeug.security import generate_password_hash, check_password_hash
 # ==================================
 
 def rechercher_medecins(specialite, quartier=None):
-
+   
+    
     connexion = obtenir_connexion()
     curseur = connexion.cursor(dictionary=True)
 
     try:
         requete = """
             SELECT
+                m.id_utilisateur is not null as en_ligne,
                 m.id_medecin AS id,
                 m.nom_medecin AS nom,
                 s.nom_specialite AS specialite,
@@ -54,6 +56,7 @@ def obtenir_medecin(id_medecin):
     try:
         requete = """
             SELECT
+                m.id_utilisateur IS NOT NULL AS en_ligne,
                 m.id_medecin AS id,
                 m.nom_medecin AS nom,
                 s.nom_specialite AS specialite,
@@ -150,10 +153,12 @@ def connecter_patient(email, mot_de_passe):
 # ==================================
 
 def prendre_rendez_vous(id_patient, id_medecin, date_rdv, heure, motif):
-
+    
+    medecin = obtenir_medecin(id_medecin)
+    if not medecin or not medecin["en_ligne"]:
+        raise ValueError("Rendez-vous en ligne indisponible")
     connexion = obtenir_connexion()
     curseur = connexion.cursor()
-
     try:
         curseur.callproc(
             "prendre_rdv",
@@ -236,6 +241,87 @@ def decider_rdv(id_rdv, id_medecin, decision):
     try:
         cur.callproc("traiter_rdv", (id_rdv, id_medecin, decision, None))
         cx.commit()
+    finally:
+        cur.close()
+        cx.close()
+
+
+def terminer_rdv(id_rdv, id_medecin):
+    cx = obtenir_connexion()
+    cur = cx.cursor()
+    try:
+        cur.execute("""UPDATE rendez_vous
+            SET statut = 'termine'
+            WHERE id_rdv = %s
+              AND id_medecin = %s
+              AND statut = 'accepte'
+              AND date_rdv <= CURDATE()""", (id_rdv, id_medecin))
+        cx.commit()
+        return cur.rowcount == 1
+    finally:
+        cur.close()
+        cx.close()
+
+
+def patients_du_medecin(id_medecin):
+    cx = obtenir_connexion()
+    cur = cx.cursor(dictionary=True)
+    try:
+        cur.execute("""SELECT DISTINCT p.id_patient AS id_utilisateur,
+                   u.nom, u.prenom
+            FROM rendez_vous r
+            JOIN patient p ON p.id_patient = r.id_patient
+            JOIN utilisateur u ON u.id_utilisateur = p.id_utilisateur
+            WHERE r.id_medecin = %s
+              AND r.statut IN ('accepte', 'termine')""", (id_medecin,))
+        return cur.fetchall()
+    finally:
+        cur.close()
+        cx.close()
+def ajouter_consultation(id_rdv, id_medecin, diagnostic, traitement, observation):
+    cx = obtenir_connexion()
+    cur = cx.cursor()
+    try:
+        cur.callproc("ajouter_consultation",
+            (id_rdv, id_medecin, diagnostic, traitement, observation))
+        cx.commit()
+    finally:
+        cur.close()
+        cx.close()
+def consultations_medecin_patient(id_medecin, id_patient):
+    cx = obtenir_connexion()
+    cur = cx.cursor(dictionary=True)
+    try:
+        cur.execute("""SELECT r.date_rdv, c.diagnostic,
+                   c.traitement, c.observation
+            FROM consultation c
+            JOIN rendez_vous r ON r.id_rdv = c.id_rdv
+            WHERE r.id_medecin = %s AND r.id_patient = %s
+            ORDER BY r.date_rdv DESC""", (id_medecin, id_patient))
+        return cur.fetchall()
+    finally:
+        cur.close()
+        cx.close()
+def medecins_du_patient(id_patient):
+    cx = obtenir_connexion()
+    cur = cx.cursor(dictionary=True)
+    try:
+        cur.execute("""SELECT DISTINCT m.id_medecin, m.nom_medecin, m.telephone
+            FROM rendez_vous r
+            JOIN medecin m ON m.id_medecin = r.id_medecin
+            WHERE r.id_patient = %s
+              AND r.statut IN ('accepte', 'termine')""", (id_patient,))
+        return cur.fetchall()
+    finally:
+        cur.close()
+        cx.close()
+
+def consultations_du_patient(id_patient):
+    cx = obtenir_connexion()
+    cur = cx.cursor(dictionary=True)
+    try:
+        cur.callproc("afficher_consultations_patient", (id_patient,))
+        return [l for r in cur.stored_results() for l in r.fetchall()]
     finally:
         cur.close()
         cx.close()
