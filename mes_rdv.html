@@ -1,12 +1,19 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='finitions.css') }}">
+<script src="{{ url_for('static', filename='finitions.js') }}" defer></script>
+<script src="{{ url_for('static', filename='script.js') }}" defer></script>
     <meta charset="UTF-8">
     <title>Mes rendez-vous</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body class="patient">
     <h1>Mes rendez-vous</h1>
+    <a href="/mes-medecins">Mes médecins</a>
+<a href="/mes-dossiers">Mes dossiers</a>
     {% for r in rdvs %}
         <h3>{{ r.medecin }} ({{ r.nom_specialite }})</h3>
         <p>{{ r.date_rdv }} à {{ r.heure }} : {{ r.statut }}</p>
