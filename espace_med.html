@@ -1,6 +1,11 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='finitions.css') }}">
+<script src="{{ url_for('static', filename='finitions.js') }}" defer></script>
+<script src="{{ url_for('static', filename='script.js') }}" defer></script>
   <meta charset="UTF-8">
   <title>Espace médecin</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
@@ -16,6 +21,7 @@
     <a href="/inscription-medecin">Créer un compte médecin</a><br>
     <a href="/">Retour à l’accueil</a>
   {% else %}
+  <a href="/medecin/patients">Mes patients</a>
     {% for r in rdvs %}
       <h3>{{ r.prenom_patient }} {{ r.nom_patient }}</h3>
       <p>{{ r.date_rdv }} à {{ r.heure }} : {{ r.statut }}</p>
@@ -24,6 +30,14 @@
           <button name="decision" value="accepte">Accepter</button>
           <button name="decision" value="refuse" style="background:#b94a48">Refuser</button>
         </form>
+      {% endif %}
+      {% if r.statut == 'accepte' %}
+        <form method="POST" action="/medecin/rdv/{{ r.id_rdv }}">
+          <button name="decision" value="termine">Terminer</button>
+        </form>
+      {% endif %}
+      {% if r.statut == 'termine' %}
+        <a href="/medecin/consultation/{{ r.id_rdv }}">Écrire la consultation</a>
       {% endif %}
       <hr>
     {% else %}
