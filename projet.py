@@ -520,5 +520,14 @@ def mes_dossiers():
 
 from documents import documents
 app.register_blueprint(documents)
+from urllib.parse import urlparse
+from flask import abort, request
+
+@app.before_request
+def verifier_origine():
+    if request.method == "POST":
+        source = request.headers.get("Origin") or request.headers.get("Referer", "")
+        if urlparse(source).netloc != request.host:
+            abort(403)
 if __name__ == "__main__":
     app.run(debug=False)
