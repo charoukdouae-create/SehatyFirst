@@ -1,17 +1,30 @@
-from services import ajouter_consultation
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Consultation</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Écrire la consultation</h1>
 
-@app.route("/medecin/consultation/<int:id_rdv>", methods=["GET", "POST"])
-def ecrire_consultation(id_rdv):
-    if not session.get("id_medecin"):
-        return redirect("/medecin")
-    message = ""
-    if request.method == "POST":
-        try:
-            ajouter_consultation(id_rdv, session["id_medecin"],
-                request.form["diagnostic"],
-                request.form["traitement"],
-                request.form["observation"])
-            return redirect("/medecin")
-        except Exception as e:
-            message = getattr(e, "msg", "Erreur")
-    return render_template("consultation.html", message=message)
+    {% if message %}
+        <p>{{ message }}</p>
+    {% endif %}
+
+    <form method="POST">
+        <label for="diagnostic">Diagnostic</label>
+        <textarea id="diagnostic" name="diagnostic" required></textarea>
+
+        <label for="traitement">Traitement</label>
+        <textarea id="traitement" name="traitement" required></textarea>
+
+        <label for="observation">Observation</label>
+        <textarea id="observation" name="observation"></textarea>
+
+        <button type="submit">Enregistrer</button>
+    </form>
+
+    <a href="/medecin">Retour</a>
+</body>
+</html>
